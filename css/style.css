@@ -305,6 +305,9 @@ textarea:focus-visible, select:focus-visible, input:focus-visible { outline: non
   transition: border-color .15s;
 }
 .input-box textarea::placeholder { color: var(--ink-3); font-weight: 500; }
+.input-box textarea::-webkit-scrollbar { width: 5px; }
+.input-box textarea::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
+.input-box textarea::-webkit-scrollbar-track { background: transparent; }
 .input-box:focus-within textarea { border-color: var(--ink-2); }
 
 .clear-btn {

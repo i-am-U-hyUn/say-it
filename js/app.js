@@ -366,6 +366,20 @@
     el.presentBtn.disabled = !on;
   }
 
+  function fitOutText() {
+    var t = el.outText;
+    if (!t || t.dataset.state !== 'ok') { if (t) t.style.fontSize = ''; return; }
+    t.style.fontSize = '';
+    var base = parseFloat(window.getComputedStyle(t).fontSize) || 30;
+    var budget = Math.max(150, Math.min(window.innerHeight * 0.34, 330));
+    var size = base, guard = 0;
+    while (guard < 40 && size > 14 && t.getBoundingClientRect().height > budget) {
+      size = Math.max(14, size * 0.92);
+      t.style.fontSize = size + 'px';
+      guard++;
+    }
+  }
+
   function clearResult() {
     current = null;
     errorLed = null;
@@ -374,6 +388,7 @@
     el.notice.hidden = true;
     el.outText.hidden = false;
     el.outText.dataset.state = 'empty';
+    el.outText.style.fontSize = '';
     el.outText.textContent = '번역 결과가 여기에 나타납니다';
     el.outLang.textContent = LANGS[settings.tgt].label;
     el.badge.textContent = 'MYMEMORY';
@@ -394,6 +409,7 @@
     el.outLang.textContent = LANGS[r.tgt].label;
     el.badge.textContent = sourceLabel(r);
     setActionsEnabled(true);
+    fitOutText();
     refreshLed();
     scheduleCommit(1500);
   }
@@ -1383,7 +1399,7 @@
       if (langOpenFor) closeLangPop();
     });
 
-    window.addEventListener('resize', function () { if (presentOpen) fitPresent(); });
+    window.addEventListener('resize', function () { if (presentOpen) fitPresent(); fitOutText(); });
     window.addEventListener('orientationchange', function () { setTimeout(fitPresent, 220); });
     window.addEventListener('offline', function () { showToast('인터넷이 끊겼어요'); });
     window.addEventListener('online', function () {
