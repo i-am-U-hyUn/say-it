@@ -1110,7 +1110,8 @@
     var availW = wrap.clientWidth - 4;
     var guard = 0;
     var rect = txt.getBoundingClientRect();
-    while (guard < 80 && size > 13 && (rect.height > availH || rect.width > availW + 1)) {
+    var overW = function () { return txt.scrollWidth > txt.clientWidth + 1; };
+    while (guard < 80 && size > 13 && (rect.height > availH || overW())) {
       size = Math.max(13, size * 0.92);
       txt.style.fontSize = size + 'px';
       rect = txt.getBoundingClientRect();
