@@ -213,11 +213,12 @@ textarea:focus-visible, select:focus-visible, input:focus-visible { outline: non
 [data-theme="dark"] .ic-sun { display: none; }
 
 .count-badge {
-  position: absolute; top: 3px; right: 2px;
-  min-width: 15px; height: 15px; padding: 0 4px;
+  position: absolute; top: 1px; right: -1px;
+  min-width: 16px; height: 16px; padding: 0 3px;
+  border: 2px solid var(--bg);
   border-radius: 999px;
   background: var(--accent); color: #fff;
-  font: 700 8.5px/15px var(--mono);
+  font: 700 8px/12px var(--mono);
   text-align: center;
   letter-spacing: 0;
 }
@@ -504,7 +505,10 @@ body.is-speaking .speak-icon { animation: none; }
 }
 .text-btn:hover { color: var(--ink); }
 
-.hist-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding-bottom: 2px; }
+.hist-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding-bottom: 2px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.hist-list::-webkit-scrollbar, .settings-sheet .sheet-body::-webkit-scrollbar { width: 5px; }
+.hist-list::-webkit-scrollbar-thumb, .settings-sheet .sheet-body::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
+.hist-list::-webkit-scrollbar-track, .settings-sheet .sheet-body::-webkit-scrollbar-track { background: transparent; }
 .hist-item { flex: none; display: flex; gap: 8px; padding: 11px 10px 11px 13px; border-radius: 14px; background: var(--surface-2); }
 .hist-body { flex: 1; min-width: 0; }
 .hist-src { margin: 0 0 2px; font-size: 12px; color: var(--ink-3); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -20,6 +20,14 @@
   f.width = w; f.height = h;
   f.src = './index.html' + (q.get('v') ? '?v=' + q.get('v') : '');
   f.style.width = w + 'px'; f.style.height = h + 'px';
+  /* QA harness: keep the frame at the exact QA size even when the app asks for fullscreen. */
+  f.addEventListener('load', function () {
+    try {
+      var fw = f.contentWindow;
+      fw.Element.prototype.requestFullscreen = function () { return fw.Promise.reject(new Error('qa-harness')); };
+      fw.Element.prototype.webkitRequestFullscreen = function () {};
+    } catch (e) {}
+  });
   document.body.appendChild(f);
 </script>
 </body>

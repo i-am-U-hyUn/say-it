@@ -1224,7 +1224,7 @@
     aiTranslate('안녕하세요', 'ko', tgt, settings.tone, prov, key, model).then(function (out) {
       el.byokStatus.textContent = '연결됐어요 — “' + out + '”';
     }).catch(function (err) {
-      var msg = err && err.detail ? err.detail : (err && err.kind === 'offline' ? '네트워크에 닿지 않아요' : '응답이 없어요');
+      var msg = err && err.detail ? err.detail : (err && err.kind === 'offline' ? 'AI 서버에 닿지 못했어요. API 키가 틀렸거나 브라우저에서 연결이 막혔어요.' : '응답이 없어요');
       if (err && err.status) msg = err.status + ' · ' + msg;
       el.byokStatus.textContent = '연결 실패 — ' + msg;
     }).then(function () {
